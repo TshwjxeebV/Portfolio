@@ -127,7 +127,7 @@
       </div>
     </div>`;
 
-  const SALE_STEPS = ["Welcome", "Demo", "Close"];
+  const SALE_STEPS = ["Discover", "Inspire & Solve", "Close"];
   const salePanel = (s, i) => `
     <ol class="journey" aria-label="Sale progress: step ${i + 1} of 3">
       ${SALE_STEPS.map((st, k) => `<li class="${k < i ? "is-done" : k === i ? "is-current" : ""}"${k === i ? ' aria-current="step"' : ""}><span class="journey__dot">${k < i ? icon("check", 14) : k + 1}</span>${st}</li>`).join("")}
@@ -138,14 +138,14 @@
         <div class="sale__ring" aria-hidden="true">${icon(s.icon, 72)}</div>
       </figure>
       <div>
-        <p class="eyebrow">${esc(s.name)} the sale</p>
+        <p class="eyebrow">${esc(s.eyebrow)}</p>
         <h3 class="sale__title">${esc(s.title)}</h3>
         <ol class="steps">${s.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
       </div>
     </div>`;
 
   /* ---------- Quiz blocks ---------- */
-  const results = { precheck: {}, scenarios: {}, exit: null };
+  const results = { precheck: {}, exit: null, floor: null };
 
   function quizBlock(cfg) {
     // cfg: { mode: 'precheck'|'scenario'|'exit', eyebrow, badge, persona, q, options, correct, right, wrong, retake }
@@ -244,14 +244,6 @@
 
   function buildQuizzes() {
     buildPrecheck();
-
-    const sc = $('[data-quiz-group="scenarios"]');
-    D.scenarios.forEach((s, i) => sc.appendChild(quizBlock({
-      mode: "scenario", eyebrow: `Scenario ${i + 1} of 5 · Focus: ${s.focus}`, persona: s,
-      q: "What do you recommend?", options: s.options, correct: s.correct, right: s.right, wrong: s.wrong,
-      nextHint: i === 4 ? "All 5 scenarios complete — scroll to continue ↓" : "Scroll down for the next customer ↓",
-      onResult: (ok, attempts) => { if (ok && !(i in results.scenarios)) results.scenarios[i] = attempts === 1; updateSummary(); }
-    })));
 
     buildExit();
 
@@ -411,9 +403,66 @@
   function updateSummary() {
     const pre = Object.values(results.precheck);
     $("#sumPre").textContent = pre.length ? `${pre.filter(Boolean).length} / 4 correct` : "—";
-    const sc = Object.values(results.scenarios);
-    $("#sumScen").textContent = sc.length ? `${sc.filter(Boolean).length} / 5` + (sc.length < 5 ? ` (${sc.length} of 5 done)` : "") : "—";
     $("#sumFinal").textContent = results.exit ? `${results.exit.pct}% · ${results.exit.pass ? "Passed" : "Not passed yet"}` : "—";
+    const f = results.floor;
+    $("#sumFloor").textContent = f ? `${f.kept} / ${f.total} kept · ${f.ready ? "Floor-ready" : "Keep practicing"}` : "—";
+  }
+
+  /* ---------- Capstone: Sales Floor simulation (opens in its own window) ---------- */
+  const FLOOR_KEY = "tvSalesFloorResult";
+  const LINEUP = [
+    ["Marcus", "PC builder · dark game room", "assets/img/scenario-1-basement-theater.jpg"],
+    ["Elena", "Night-shift nurse · sunlit bedroom", "assets/img/scenario-2-sunlit-bedroom.jpg"],
+    ["Walter", "Works from home · news on all day", "assets/img/scenario-3-home-office.jpg"],
+    ["Sofia", "Parent · dorm on a budget", "assets/img/scenario-4-dorm-room.jpg"],
+    ["Coach Carter", "Gym owner · five screens", "assets/img/scenario-5-community-gym.jpg"]
+  ];
+  function buildCapstone() {
+    $("#lineup").innerHTML = LINEUP.map(([n, d, img]) => `
+      <li class="lineup__p"><span class="lineup__img"><img src="${img}" alt="" loading="lazy" width="96" height="96"></span>
+        <span><b>${esc(n)}</b><span>${esc(d)}</span></span><span class="lineup__st" data-name="${esc(n)}"></span></li>`).join("");
+    $$(".lineup__img img").forEach((img) => img.addEventListener("error", () => img.parentElement.classList.add("is-fallback")));
+    let win = null;
+    $("#floorBtn").addEventListener("click", () => {
+      if (win && !win.closed) { win.focus(); return; }
+      win = window.open("sales-floor.html", "salesFloor");
+      if (!win) location.href = "sales-floor.html";
+    });
+    addEventListener("message", (e) => {
+      if (e.origin === location.origin && e.data && e.data.type === "salesFloorResult") setFloor(e.data.result, true);
+    });
+    addEventListener("storage", (e) => { if (e.key === FLOOR_KEY && e.newValue) setFloor(JSON.parse(e.newValue), true); });
+    try { const saved = JSON.parse(localStorage.getItem(FLOOR_KEY) || "null"); if (saved) setFloor(saved, false); } catch (e) { /* storage blocked */ }
+  }
+  function setFloor(r, fresh) {
+    if (!r || typeof r.kept !== "number") return;
+    results.floor = r; updateSummary();
+    $$(".lineup__st").forEach((el) => {
+      const c = (r.customers || []).find((x) => x.name === el.dataset.name);
+      el.className = "lineup__st" + (c ? (c.kept ? " is-kept" : " is-ret") : "");
+      el.textContent = c ? (c.kept ? "✓ Kept" : "✕ Returned") : "";
+    });
+    const box = $("#floorResult");
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="floor-result__head">
+        <span class="floor-result__badge ${r.ready ? "is-pass" : ""}">${icon(r.ready ? "check" : "refresh", 22)}</span>
+        <div><p class="eyebrow">Your shift</p><h3>${r.ready ? "Floor-ready: " : ""}${r.kept} of ${r.total} customers kept their TV</h3>
+        <p class="muted">${r.ready ? "You hit the 4 of 5 goal. Scroll down to finish your training." : "The goal is 4 of 5. Review the deep dive and the D.I.S.C. tabs, then run the shift again."}</p></div>
+      </div>
+      <dl class="floor-result__stats">
+        <div><dt>Avg. questions asked</dt><dd>${r.avgAsked} / 4</dd></div>
+        <div><dt>Inspire on 1st try</dt><dd>${r.inspireFirst} / ${r.served}</dd></div>
+        <div><dt>Solve on 1st try</dt><dd>${r.solveFirst} / ${r.served}</dd></div>
+      </dl>
+      <div class="row-actions">
+        ${r.ready ? `<button type="button" class="btn btn--primary" id="toFinish">Finish my training ↓</button>` : ""}
+        <button type="button" class="btn btn--secondary" id="floorAgain">${icon("refresh", 18)} Run the shift again</button>
+      </div>`;
+    const tf = $("#toFinish"); if (tf) tf.addEventListener("click", () => scrollToId("s10"));
+    $("#floorAgain").addEventListener("click", () => $("#floorBtn").click());
+    $("#floorBtn").textContent = "Run the sales floor again ↗";
+    if (fresh) { window.focus(); scrollToId("s9"); }
   }
 
   /* ---------- Progress tracker ---------- */
@@ -461,6 +510,7 @@
   buildReveal("#guideGrid", D.guide, false);
   buildTabs("#saleTabs", D.sale.map((s, i) => ({ ...s, tabLabel: `${i + 1}. ${s.name}` })), salePanel, "Moments of the sale");
   buildQuizzes();
+  buildCapstone();
   const tracker = buildTracker();
 
   $("#startBtn").addEventListener("click", () => scrollToId("s1"));
@@ -468,7 +518,10 @@
     $$(".quiz").forEach((q) => q._reset());
     $('[data-quiz-group="precheck"]')._reset();
     $('[data-quiz-group="exit"]')._reset();
-    results.precheck = {}; results.scenarios = {}; results.exit = null; updateSummary();
+    results.precheck = {}; results.exit = null; results.floor = null; updateSummary();
+    try { localStorage.removeItem(FLOOR_KEY); } catch (e) { /* storage blocked */ }
+    $("#floorResult").hidden = true; $$(".lineup__st").forEach((el) => { el.className = "lineup__st"; el.textContent = ""; });
+    $("#floorBtn").textContent = "Enter the sales floor ↗";
     $$(".reveal.is-open .reveal__btn").forEach((b) => b.click());
     $$(".acc__btn").forEach((b, i) => { if ((b.getAttribute("aria-expanded") === "true") !== (i === 0)) b.click(); });
     $$(".tabs").forEach((t) => t._reset && t._reset());

@@ -71,18 +71,18 @@ window.LESSON = {
   ],
 
   sale: [
-    { name: "Before", icon: "chat", img: "assets/img/sale-1-before-greeting.jpg", alt: "A sales associate in a navy polo greets a customer in a rust-orange jacket as she walks into the TV department.", title: "The customer walks in", points: [
+    { name: "Discover", eyebrow: "D · Discover", icon: "chat", img: "assets/img/sale-1-before-greeting.jpg", alt: "A sales associate in a navy polo greets a customer in a rust-orange jacket as she walks into the TV department.", title: "Find out how they'll actually watch", points: [
       "Greet within 30 seconds — eye contact, open question.",
-      "Discover: Which room? How bright? What do you watch? Who's watching?",
-      "Listen for DISC cues: fast & direct, social, cautious, or data-driven." ] },
-    { name: "During", icon: "play", img: "assets/img/sale-2-during-demo.jpg", alt: "The same associate points to a large TV showing a soccer game while the customer watches closely.", title: "The demo & recommendation", points: [
-      "Match two specs to what they told you — no spec-dumping.",
-      "Demo it: dark movie scene on OLED, a sports clip on Mini-LED.",
-      "Invite them to step to the side — show viewing angle live." ] },
-    { name: "After", icon: "bag", img: "assets/img/sale-3-after-leaving.jpg", alt: "The same customer smiles as she pushes a cart with her boxed TV toward the exit, and the associate waves goodbye.", title: "The close & follow-up", points: [
-      "Summarize their needs in one sentence.",
-      "Recommend one TV + one alternative; explain the trade-off.",
-      "Offer setup, mounting and protection — then thank them by name." ] }
+      "Ask at least 3 questions: How bright is the room? What do you watch? Where do people sit? What matters most?",
+      "Listen more than you talk. Keep a mental note of each answer — you'll use them next." ] },
+    { name: "Inspire & Solve", eyebrow: "I · Inspire · S · Solve", icon: "play", img: "assets/img/sale-2-during-demo.jpg", alt: "The same associate points to a large TV showing a soccer game while the customer watches closely.", title: "Paint the experience, then match the tech", points: [
+      "Inspire: say back what you heard — “Okay, so I understand that…” — then describe the experience in their words, not spec-sheet words.",
+      "Solve: name one technology and tie it to their problem in the same sentence. No spec-dumping.",
+      "Demo it: a dark movie scene on OLED, a sunny sports clip on Mini-LED, a ticker on QLED." ] },
+    { name: "Close", eyebrow: "C · Close", icon: "bag", img: "assets/img/sale-3-after-leaving.jpg", alt: "The same customer smiles as she pushes a cart with her boxed TV toward the exit, and the associate waves goodbye.", title: "Recommend one TV they'll keep", points: [
+      "Summarize their needs in one sentence, then recommend one TV and one alternative with the trade-off.",
+      "Offer setup, mounting and protection — then thank them by name.",
+      "The real test is 30 days later: would they still love it, or bring it back?" ] }
   ],
 
   precheck: [
@@ -98,49 +98,6 @@ window.LESSON = {
     { tech: "Crystal LED", q: "Which TV uses a traditional LCD with a basic backlight and no dimming zones — the most budget-friendly option?", options: ["Mini-LED", "Crystal LED", "QLED"], correct: 1,
       right: "Crystal LED is a standard LCD with a simple backlight — affordable and reliable for dorms, guest rooms and gyms.",
       wrong: "A basic, zone-free backlight is Crystal LED. It's our most affordable, dependable screen." }
-  ],
-
-  scenarios: [
-    { focus: "Cinematic contrast & zero blooming", initial: "B", persona: "The Basement Home Theater customer",
-      desc: "A movie enthusiast finishing a dedicated, windowless space for premium viewing.",
-      img: "assets/img/scenario-1-basement-theater.jpg", alt: "A dark basement home theater with a large TV showing a starry space scene.",
-      quote: "We're finally finishing our basement as a dedicated home theater. It'll be pitch black down there, just like a real cinema. I watch a lot of sci-fi and moody thrillers, and my biggest pet peeve is when white text or bright stars have a glowing halo around them on a black screen. What's the absolute best panel for a pitch-black room?",
-      options: ["Recommend OLED", "Recommend Mini-LED", "Recommend QLED"], correct: 0,
-      right: "Spot on. In a pitch-black room, OLED is the undisputed champion. Its self-lit pixels turn off completely, giving perfect blacks and infinite contrast with no haloing (blooming) around stars or credits — exactly the premium cinematic experience they want.",
-      wrong: { 1: "Mini-LED is an incredible technology, but it still relies on a zone-based backlight. In a pitch-black basement, an enthusiast watching for “glowing halos” will likely notice minor blooming around bright objects on a dark background. OLED's pixel-level control is the better recommendation here.",
-               2: "QLED gives vivid color for the price, but it's still backlit — dark scenes can look slightly gray or washed out next to OLED. For a pitch-black theater and a viewer who hates halos, OLED is the better recommendation." } },
-    { focus: "Heavy glare", initial: "N", persona: "The Sunlit Day-Sleeper customer",
-      desc: "A night-shift nurse who watches TV during the day in a room with massive windows.",
-      img: "assets/img/scenario-2-sunlit-bedroom.jpg", alt: "A bright bedroom with floor-to-ceiling windows and a wall-mounted TV.",
-      quote: "I just moved into an apartment with huge windows in the bedroom. I work nights, so I watch TV during the day when the sun is blasting in. I need something that won't look like a mirror.",
-      options: ["Recommend OLED", "Recommend Mini-LED", "Recommend QLED"], correct: 1,
-      right: "Excellent recommendation. Mini-LEDs use thousands of microscopic LEDs to reach incredibly high peak brightness. That vibrant, punchy image is the champion for overcoming natural light and heavy room glare.",
-      wrong: { 0: "OLEDs are highly susceptible to heavy room glare. Recommending one for a room with massive daytime windows will leave a frustrated customer who can't see the screen through the reflections.",
-               2: "QLED gets bright and holds its color well, so it's a reasonable thought — but sun blasting through huge windows calls for the highest peak brightness available. Mini-LED is the stronger anti-glare recommendation." } },
-    { focus: "Burn-in & value", initial: "G", persona: "The “Leave It On All Day” customer",
-      desc: "A casual viewer outfitting a heavily trafficked guest room or home office.",
-      img: "assets/img/scenario-3-home-office.jpg", alt: "A home office and guest room with a wall-mounted TV showing a sports broadcast.",
-      quote: "I want a really colorful, punchy TV for my home office/guest room. I leave the news or sports tickers running in the background 6 to 8 hours a day while I work. I don't want to spend OLED money, but I want it to look great.",
-      options: ["Recommend OLED", "Recommend Crystal LED", "Recommend QLED"], correct: 2,
-      right: "Perfect match. QLED delivers vivid, lifelike color and a great all-around picture for a fraction of OLED's cost. And its quantum-dot layer is fully immune to the static-image burn-in a news ticker can cause.",
-      wrong: { 0: "OLED looks stunning, but a news ticker left on 6–8 hours a day is exactly the static image that risks burn-in — and the customer already said they don't want to spend OLED money. QLED is the sweet spot.",
-               1: "Crystal LED is affordable, but the customer specifically asked for a “colorful, punchy” picture. Crystal LEDs lack the dynamic range and color saturation of premium panels. A value-driven QLED is the sweet spot for this request." } },
-    { focus: "Strict budget", initial: "P", persona: "The “Just Need a Cheap Screen” customer",
-      desc: "A parent shopping for a college dorm or a secondary kid's room.",
-      img: "assets/img/scenario-4-dorm-room.jpg", alt: "A cozy college dorm room with a small TV on a dresser.",
-      quote: "My daughter is heading to a dorm, and we just need a basic TV for casual shows or the news. We absolutely don't care about cinematic depth or perfect blacks — we just want something reliable and highly affordable.",
-      options: ["Recommend Crystal LED", "Recommend QLED", "Recommend Mini-LED"], correct: 0,
-      right: "Great floor awareness. You recognized that cinematic contrast isn't a priority here. A traditional LCD with a basic backlight gives the affordable, clear, dependable picture this customer actually needs.",
-      wrong: { 1: "You're over-selling. The customer said they're on a strict budget, don't care about cinematic depth and just want a simple secondary TV. Pushing a QLED here risks losing the sale entirely on price.",
-               2: "Mini-LED is a premium panel built to fight glare and deliver HDR punch — far more TV than a dorm needs, and well outside a strict budget. Crystal LED fits what this parent actually asked for." } },
-    { focus: "Damage risk & multi-screen value", initial: "M", persona: "The Community Gym Owner",
-      desc: "Owner of a small neighborhood strength gym outfitting the training floor with several mounted screens.",
-      img: "assets/img/scenario-5-community-gym.jpg", alt: "A small strength gym with several TVs mounted on brick walls above kettlebells and medicine balls.",
-      quote: "I'm opening a small strength gym and need five TVs mounted around the floor for class timers, music videos and the game on weekends. Medicine balls and kettlebells get thrown around, it gets humid in the summer with the garage door open, and honestly — a screen or two is going to get hit. I need something reliable that I won't cry over replacing.",
-      options: ["Recommend QLED", "Recommend Crystal LED", "Recommend OLED"], correct: 1,
-      right: "Smart business call. In a high-risk space with five screens, Crystal LED is the right fit: affordable, reliable and plenty clear for timers, music videos and casual sports. If one takes a hit, replacing it won't wreck the budget. Pair it with heavy-duty locking wall mounts placed high and away from the throwing zone. And remind them standard TVs are indoor-rated: keep screens away from the open garage door, or point them to outdoor-rated displays for that spot.",
-      wrong: { 0: "QLED's vivid color and burn-in resistance are great, but here you'd be paying a premium five times over for screens that may take a kettlebell hit. A business buyer cares about cost per screen and easy replacement, and class timers don't need cinematic color. Crystal LED is what this gym actually needs.",
-               2: "OLED is the most premium panel on the floor — five of them in a room where screens get hit would be a costly mistake. Static class timers left on for hours also risk burn-in. Crystal LED is the practical business choice." } }
   ],
 
   exit: {
@@ -174,7 +131,7 @@ window.LESSON = {
       { topic: "The sale", q: "A customer has just walked into the TV department. What should you do first?",
         options: ["Point them to the most popular TV", "Greet them within 30 seconds and ask discovery questions", "Start a demo on the brightest TV"], correct: 1,
         explain: "Greet within 30 seconds, then discover: which room, how bright it is, what they watch and who's watching. The recommendation comes after." },
-      { topic: "The sale", q: "What's the strongest way to close the sale?",
+      { topic: "The sale", q: "In the Close step of D.I.S.C., what's the strongest move?",
         options: ["List every spec so they have all the facts", "Offer the most expensive TV first, then step down", "Summarize their needs, recommend one TV plus one alternative, and offer setup"], correct: 2,
         explain: "Summarize their needs in one sentence, recommend one TV and one alternative with the trade-off, then offer setup, mounting and protection." }
     ]

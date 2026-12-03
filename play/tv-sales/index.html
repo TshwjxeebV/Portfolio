@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261020164646">
+  <link rel="stylesheet" href="css/styles.css?v=20261203">
 </head>
 <body>
   <a class="skip-link" href="#s1">Skip to lesson content</a>
@@ -32,9 +32,9 @@
       <h1 class="hero__title">Display Tech Essentials</h1>
       <p class="hero__sub">Learn the four display technologies on our floor, the five specs customers ask about, and a simple flow for every sale.</p>
       <ul class="hero__meta">
-        <li>⏱ 25 min</li>
+        <li>⏱ 35 min</li>
         <li>▤ 10 sections</li>
-        <li>✓ Pre-check, 5 practice scenarios + exit assessment</li>
+        <li>✓ Pre-check, exit assessment + a live sales floor capstone</li>
       </ul>
       <button class="btn btn--primary" id="startBtn" type="button">Start lesson ↓</button>
     </div>
@@ -69,7 +69,7 @@
             <p class="eyebrow">Section 1</p>
             <h2 id="h-s1">What makes a great TV picture?</h2>
             <p>Customers rarely ask about nits or dimming zones. They ask, “Will it look good in my room?” Your job is to translate specs into their room, their content and the people watching.</p>
-            <p class="muted">In this lesson you'll preview the four technologies on our floor, go deeper on where each one wins, then practice with real customer scenarios.</p>
+            <p class="muted">In this lesson you'll preview the four technologies on our floor, go deeper on where each one wins, then work a full shift on a simulated sales floor.</p>
           </div>
         </div>
       </div>
@@ -136,41 +136,58 @@
     </section>
 
     <!-- 7 · SALE TABS -->
-    <section class="section section--card" id="s7" data-section data-label="The sale" aria-labelledby="h-s7">
+    <section class="section section--card" id="s7" data-section data-label="D.I.S.C." aria-labelledby="h-s7">
       <div class="col">
         <header class="sec-head">
           <p class="eyebrow">Section 6 · The sale</p>
-          <h2 id="h-s7">The sale in three moments</h2>
-          <p class="lede">Select a tab to see what to do before, during and after the sale.</p>
+          <h2 id="h-s7">Every sale follows D.I.S.C.</h2>
+          <p class="lede">Discover, Inspire, Solve, Close. It's the same four moves for every customer, whether they're building a home theater or outfitting a gym. Select each tab to see what to do.</p>
         </header>
+        <ol class="disc-strip" aria-label="The four moves">
+          <li><span>D</span><b>Discover</b> Ask at least 3 questions about their room.</li>
+          <li><span>I</span><b>Inspire</b> Say back what you heard and paint the experience.</li>
+          <li><span>S</span><b>Solve</b> Match the screen tech to their problem.</li>
+          <li><span>C</span><b>Close</b> Recommend one TV they'll still love in 30 days.</li>
+        </ol>
         <div class="tabs" id="saleTabs"></div>
       </div>
     </section>
 
-    <!-- 8 · PRACTICE -->
-    <section class="section" id="s8" data-section data-label="Practice" aria-labelledby="h-s8">
+    <!-- 8 · EXIT ASSESSMENT -->
+    <section class="section" id="s8" data-section data-label="Exit assessment" aria-labelledby="h-s8">
       <div class="col">
         <header class="sec-head">
-          <p class="eyebrow">Practice · Simulation</p>
-          <h2 id="h-s8">Your turn on the floor: 5 customers</h2>
-          <p class="lede">Read each customer, choose a recommendation and submit. A wrong answer explains why — take it again until you get it right.</p>
+          <p class="eyebrow">Knowledge check · Exit assessment</p>
+          <h2 id="h-s8">Show what you learned</h2>
+          <p class="lede">Ten questions covering the whole lesson, one at a time. Score 80% or higher to pass. You'll see your results by topic and how far you've come since the pre-check. Then it's time for the sales floor.</p>
         </header>
-        <ol class="howto" aria-label="How it works">
-          <li>Read the customer</li><li>Pick A, B or C</li><li>Submit</li><li>Read your decision results</li>
-        </ol>
-        <div class="stack stack--lg" data-quiz-group="scenarios"></div>
+        <div data-quiz-group="exit"></div>
       </div>
     </section>
 
-    <!-- 9 · EXIT ASSESSMENT -->
-    <section class="section section--card" id="s9" data-section data-label="Exit assessment" aria-labelledby="h-s9">
+    <!-- 9 · CAPSTONE -->
+    <section class="section section--capstone" id="s9" data-section data-label="Sales floor" aria-labelledby="h-s9">
       <div class="col">
-        <header class="sec-head">
-          <p class="eyebrow">Exit assessment</p>
-          <h2 id="h-s9">Show what you learned</h2>
-          <p class="lede">Ten questions covering the whole lesson, one at a time. Score 80% or higher to pass. You'll see your results by topic and how far you've come since the pre-check.</p>
-        </header>
-        <div data-quiz-group="exit"></div>
+        <div class="capstone">
+          <div class="capstone__intro">
+            <p class="eyebrow eyebrow--amber">Capstone · The sales floor</p>
+            <h2 id="h-s9">Five customers. One shift. 30 days later, did they keep it?</h2>
+            <p>Put everything together. Work each customer through D.I.S.C. in a live conversation: ask your questions, say back what you heard, explain the tech, then recommend one TV. Thirty days later you'll find out if they kept it.</p>
+            <ul class="capstone__meta">
+              <li>⏱ About 15 min</li><li>5 customers</li><li>✓ Goal: 4 of 5 kept</li>
+            </ul>
+            <div class="row-actions">
+              <button class="btn btn--primary" type="button" id="floorBtn">Enter the sales floor ↗</button>
+              <a class="capstone__alt" href="sales-floor.html" id="floorLink">Open in this tab instead</a>
+            </div>
+            <p class="capstone__note">Opens in a new window. When you finish your shift, close that window to come back here and finish your training.</p>
+          </div>
+          <div class="capstone__side">
+            <p class="capstone__k">On the floor today</p>
+            <ul class="lineup" id="lineup"></ul>
+          </div>
+        </div>
+        <div class="floor-result" id="floorResult" aria-live="polite" hidden></div>
       </div>
     </section>
 
@@ -181,11 +198,11 @@
           <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
         </div>
         <h2 id="h-s10">Lesson complete</h2>
-        <p class="done-sub">Next up: Reading the customer — DISC styles and how to adapt your pitch.</p>
+        <p class="done-sub">You covered the floor, took the exit assessment and worked a full D.I.S.C. shift.</p>
         <dl class="summary" id="summary" aria-live="polite">
           <div><dt>Pre-check</dt><dd id="sumPre">—</dd></div>
-          <div><dt>Scenarios right on first try</dt><dd id="sumScen">—</dd></div>
           <div><dt>Exit assessment</dt><dd id="sumFinal">—</dd></div>
+          <div><dt>Sales floor</dt><dd id="sumFloor">—</dd></div>
         </dl>
         <div class="row-actions">
           <button class="btn btn--primary" type="button" disabled aria-describedby="nextNote">Next lesson →</button>
@@ -200,8 +217,8 @@
     <p>Agile Enablement · TV Sales Onboarding — an instructional design portfolio piece by Tshwjxeeb Vaaj. · <a href="process.html">Design process</a> · <a href="../../tv-sales.html">Case study</a></p>
   </footer>
 
-  <script src="js/content.js?v=20261020164646"></script>
-  <script src="js/screens.js?v=20261020164646"></script>
-  <script src="js/app.js?v=20261020164646"></script>
+  <script src="js/content.js?v=20261203"></script>
+  <script src="js/screens.js?v=20261203"></script>
+  <script src="js/app.js?v=20261203"></script>
 </body>
 </html>

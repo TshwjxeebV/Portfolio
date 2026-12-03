@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Floor · D.I.S.C. Capstone</title>
+  <meta name="description" content="Capstone simulation for new TV sales associates: work five customers through Discover, Inspire, Solve and Close, then see if they kept the TV 30 days later.">
+  <meta name="theme-color" content="#0E0A09">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/sales-floor.css?v=20261203">
+</head>
+<body>
+  <div class="sf-backlight" aria-hidden="true"></div>
+
+  <header class="sf-top">
+    <div class="sf-brand">
+      <span class="sf-brand__mark" aria-hidden="true"></span>
+      <span class="sf-brand__name">Sales Floor</span>
+      <span class="sf-mono sf-muted sf-brand__sub">TV wall · Practice</span>
+    </div>
+    <ol class="sf-stepper" id="stepper" aria-label="D.I.S.C. phases"></ol>
+    <div class="sf-score" aria-live="polite">
+      <span class="sf-score__item"><span class="sf-dot sf-dot--kept" aria-hidden="true"></span><span class="sf-mono sf-muted">Kept</span><span class="sf-score__num" id="keptNum">0</span></span>
+      <span class="sf-score__item"><span class="sf-dot sf-dot--ret" aria-hidden="true"></span><span class="sf-mono sf-muted">Returned</span><span class="sf-score__num" id="retNum">0</span></span>
+    </div>
+  </header>
+
+  <main class="sf-main" id="app" tabindex="-1"></main>
+
+  <script src="js/sales-floor-content.js?v=20261203"></script>
+  <script src="js/sales-floor.js?v=20261203"></script>
+</body>
+</html>
